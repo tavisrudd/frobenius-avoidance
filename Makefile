@@ -1,4 +1,5 @@
-SHELL_ENV ?= nix develop "path:$(CURDIR)\#manuscript" -c
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
+SHELL_ENV ?= nix develop "path:$(CURDIR)/toolchain\#manuscript" -c
 
 .PHONY: all manuscript check release-check
 all: manuscript
